@@ -1,0 +1,227 @@
+{
+    "info": {
+        "name": "Inventory API",
+        "_postman_id": "inventory-api-v1",
+        "description": "RESTful API Inventory Management",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        { "key": "base_url", "value": "http://127.0.0.1:8000", "type": "string" },
+        { "key": "token", "value": "", "type": "string" }
+    ],
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/json" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/register", "host": ["{{base_url}}"], "path": ["api","v1","register"] },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\",\n    \"password_confirmation\": \"password123\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Content-Type", "value": "application/json" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/login", "host": ["{{base_url}}"], "path": ["api","v1","login"] },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"john@example.com\",\n    \"password\": \"password123\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/logout", "host": ["{{base_url}}"], "path": ["api","v1","logout"] }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Items",
+            "item": [
+                {
+                    "name": "GET All Items",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/items", "host": ["{{base_url}}"], "path": ["api","v1","items"] }
+                    }
+                },
+                {
+                    "name": "POST Create Item",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Content-Type", "value": "application/json" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/items", "host": ["{{base_url}}"], "path": ["api","v1","items"] },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Laptop\",\n    \"description\": \"High performance laptop\",\n    \"price\": 15000000,\n    \"stock\": 10,\n    \"sku\": \"LPT-001\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "POST Create Item - HTML Injection Test",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Content-Type", "value": "application/json" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/items", "host": ["{{base_url}}"], "path": ["api","v1","items"] },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"<script>Laptop</script>\",\n    \"description\": \"<b>Deskripsi</b>\",\n    \"price\": 15000000,\n    \"stock\": 5,\n    \"sku\": \"LPT-002\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "GET Item by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/items/1", "host": ["{{base_url}}"], "path": ["api","v1","items","1"] }
+                    }
+                },
+                {
+                    "name": "GET Item by ID - 404 Test",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/items/9999", "host": ["{{base_url}}"], "path": ["api","v1","items","9999"] }
+                    }
+                },
+                {
+                    "name": "PUT Update Item",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Content-Type", "value": "application/json" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/items/1", "host": ["{{base_url}}"], "path": ["api","v1","items","1"] },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Laptop Pro\",\n    \"price\": 18000000\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "DELETE Item",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/items/1", "host": ["{{base_url}}"], "path": ["api","v1","items","1"] }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Categories",
+            "item": [
+                {
+                    "name": "GET All Categories",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/categories", "host": ["{{base_url}}"], "path": ["api","v1","categories"] }
+                    }
+                },
+                {
+                    "name": "POST Create Category",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Content-Type", "value": "application/json" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/categories", "host": ["{{base_url}}"], "path": ["api","v1","categories"] },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Electronics\",\n    \"description\": \"Electronic products\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "GET Category by ID",
+                    "request": {
+                        "method": "GET",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/categories/1", "host": ["{{base_url}}"], "path": ["api","v1","categories","1"] }
+                    }
+                },
+                {
+                    "name": "PUT Update Category",
+                    "request": {
+                        "method": "PUT",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Content-Type", "value": "application/json" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/categories/1", "host": ["{{base_url}}"], "path": ["api","v1","categories","1"] },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Electronics Updated\",\n    \"description\": \"Updated description\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "DELETE Category",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            { "key": "Authorization", "value": "Bearer {{token}}" },
+                            { "key": "Accept", "value": "application/json" }
+                        ],
+                        "url": { "raw": "{{base_url}}/api/v1/categories/1", "host": ["{{base_url}}"], "path": ["api","v1","categories","1"] }
+                    }
+                }
+            ]
+        }
+    ]
+}
